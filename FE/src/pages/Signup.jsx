@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import AlertBanner from '../components/AlertBanner';
 
+
 export default function Signup() {
   const { register, isAuthenticated } = useAuth();
   const navigate = useNavigate();
