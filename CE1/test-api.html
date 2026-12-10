@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Split Bro API Test</title>
+</head>
+<body>
+    <h1>Split Bro - Groups</h1>
+
+    <button id="loadGroups">Load Groups</button>
+
+    <div id="groups"></div>
+
+    <h2>Create New Group</h2>
+
+    <form id="groupForm">
+        <input type="text" id="groupName" placeholder="Group name" required>
+        <input type="text" id="members" placeholder="Members, comma separated" required>
+        <button type="submit">Create Group</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        const loadButton = document.getElementById("loadGroups");
+        const groupsDiv = document.getElementById("groups");
+        const groupForm = document.getElementById("groupForm");
+        const message = document.getElementById("message");
+
+        async function loadGroups() {
+            try {
+                const response = await fetch("http://localhost:3000/api/groups");
+
+                if (!response.ok) {
+                    throw new Error("Failed to load groups");
+                }
+
+                const groups = await response.json();
+
+                groupsDiv.innerHTML = "";
+
+                groups.forEach(group => {
+                    const groupElement = document.createElement("div");
+                    const heading = document.createElement("h3");
+                    const members = document.createElement("p");
+
+                    heading.textContent = group.name;
+                    members.textContent = "Members: " + group.members.join(", ");
+
+                    groupElement.append(heading, members);
+                    groupsDiv.appendChild(groupElement);
+                });
+
+                if (groups.length === 0) {
+                    groupsDiv.textContent = "No groups found.";
+                }
+            } catch (error) {
+                message.textContent = error.message;
+            }
+        }
+
+        loadButton.addEventListener("click", loadGroups);
+
+        groupForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("groupName").value.trim();
+            const members = document.getElementById("members").value
+                .split(",")
+                .map(member => member.trim())
+                .filter(Boolean);
+
+            try {
+                const response = await fetch("http://localhost:3000/api/groups", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ name, members })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Failed to create group");
+                }
+
+                message.textContent = result.message;
+                groupForm.reset();
+                await loadGroups();
+            } catch (error) {
+                message.textContent = error.message;
+            }
+        });
+    </script>
+</body>
+</html>

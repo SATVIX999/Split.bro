@@ -6,8 +6,8 @@
 
 <p align="center">
   <b>Production-grade Shared Expense Tracker & Settlement Engine</b><br>
-  Built with <b>Node.js, Express.js, MongoDB Atlas (Mongoose), and Vanilla JavaScript</b>.<br>
-  <i>Chitkara University &bull; 24CAI0303 Back End Engineering &bull; Evaluation-2 (Lectures 25&ndash;41)</i>
+  Built with <b>MongoDB Atlas, Express.js, React 18 (Vite + Tailwind CSS), and Node.js (MERN Stack)</b>.<br>
+  <i>Chitkara University &bull; 24CAI0303 Back End Engineering &bull; Final Evaluation (Lectures 1&ndash;60)</i>
 </p>
 
 <p align="center">
@@ -24,12 +24,25 @@
 
 ---
 
+## 📁 Repository Structure
+
+```text
+Split.bro/
+├── CE1/          # Continuous Evaluation 1: HTML, CSS, Vanilla JS + JSON Backend API (server.js + db.json)
+├── CE2/          # Continuous Evaluation 2: MVC Backend API (Express, Mongoose, MongoDB Atlas, JWT, Tests)
+├── FE/           # Final Evaluation: React 18 Frontend (Vite, Tailwind CSS, React Router, Context API, Axios)
+├── .gitignore
+└── README.md
+```
+
+---
+
 ## Live Deployment
 
 - **API Base URL:** https://split-bro-api.onrender.com
 - **Health Check:** https://split-bro-api.onrender.com/api/health
 
-The backend is deployed on Render and connects to MongoDB. API endpoints can be tested using Postman or Thunder Client.
+The backend (`CE2`) is deployed on Render and connects to MongoDB Atlas. API endpoints can be tested using Postman or Thunder Client.
 
 ---
 
@@ -152,8 +165,8 @@ flowchart LR
 | **Security & Auth** | JSON Web Tokens (JWT), `bcryptjs`, CORS | Lecture 39 |
 | **File Storage** | Multer, Magic-Byte File Signature Validator | Lecture 40 |
 | **Validation & Core** | `express-validator`, `dotenv`, Node `EventEmitter`, Streams | Lectures 32, 34, 36 |
-| **Testing** | Jest, Supertest, MongoDB In-Memory Server (60/60 Tests Passing) | Core Project Verification |
-| **Frontend** | HTML5, CSS3, Modern ES6+ JavaScript (`async`/`await`, `fetch`) | Evaluation-1 & Lectures 25&ndash;30 |
+| **Testing** | Jest, Supertest, MongoDB In-Memory Server (70/70 Tests Passing) | Core Project Verification |
+| **Frontend** | React 18, Vite, Tailwind CSS, React Router v6, Context API, Axios | Final Evaluation (Lectures 42&ndash;60) |
 
 ---
 
@@ -186,40 +199,43 @@ flowchart LR
 - **Node.js** v18+ installed
 - Internet connection (for cloud MongoDB Atlas)
 
-### 2. Installation
+### 2. Run CE1 (Vanilla HTML/CSS/JS + `db.json` API)
 ```powershell
-# Clone the repository
-git clone https://github.com/SATVIX999/Split.bro.git
-cd Split.bro/backend
-
-# Install backend dependencies
+cd CE1
 npm install
+npm start
 ```
+Open `CE1/index.html` with Live Server (or browser) while `CE1/server.js` runs on `http://localhost:3000`.
 
-### 3. Environment Configuration
-Create a `.env` file in the `backend/` folder (or use `backend/.env.example` as a template):
+### 3. Run CE2 (MVC Express + MongoDB Atlas Backend)
+Create a `.env` file inside `CE2/` (using `CE2/.env.example` as a template):
 ```env
 PORT=3000
 NODE_ENV=development
 MONGO_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/splitbro?retryWrites=true&w=majority
 JWT_SECRET=your_secure_jwt_secret_key_here
 JWT_EXPIRES_IN=7d
-CORS_ORIGIN=http://localhost:3000,http://127.0.0.1:3000,http://localhost:5500,http://127.0.0.1:5500
+CORS_ORIGIN=http://localhost:3000,http://localhost:5173
 ```
-
-### 4. Run the Project
+Then install and start `CE2`:
 ```powershell
-# Start the backend server (from backend/ directory)
+cd CE2
+npm install
 npm start
-# Or directly: node src/server.js
-
-# Run the automated test suite (70 tests)
+# Run all 70 automated tests
 npm test
 ```
 
+### 4. Run FE (React + Vite + Tailwind Frontend)
+```powershell
+cd FE
+npm install
+npm run dev
+```
+
 Access the application in your browser:
-- **Main Website:** `http://localhost:3000`
-- **Interactive API Testing Panel:** `http://localhost:3000/test-api.html`
+- **React Frontend (`FE`):** `http://localhost:5173`
+- **Express REST API (`CE2`):** `http://localhost:3000`
 - **Health Check & Diagnostics:** `http://localhost:3000/api/health`
 
 ---
