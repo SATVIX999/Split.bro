@@ -1,8 +1,10 @@
 import axios from 'axios';
 import { clearAuthState, getAuthToken } from '../utils/storage';
 
+const rawEnvUrl = (import.meta.env.VITE_API_URL || '').trim().split(/\s+/)[0];
+
 export const API_BASE_URL =
-  import.meta.env.VITE_API_URL ||
+  rawEnvUrl ||
   (typeof window !== 'undefined' && window.location.port === '3000'
     ? ''
     : import.meta.env.PROD
