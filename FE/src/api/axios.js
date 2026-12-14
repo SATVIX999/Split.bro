@@ -6,7 +6,7 @@ export const API_BASE_URL =
   (typeof window !== 'undefined' && window.location.port === '3000'
     ? ''
     : import.meta.env.PROD
-    ? 'https://split-bro-api.onrender.com'
+    ? 'https://split-bro-deploy.onrender.com'
     : 'http://localhost:3000');
 
 const api = axios.create({
@@ -47,7 +47,6 @@ api.interceptors.response.use(
       }
     }
 
-    
     const message =
       error.response?.data?.message ||
       (error.code === 'ERR_NETWORK'
