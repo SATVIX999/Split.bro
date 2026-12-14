@@ -39,7 +39,8 @@ Split.bro/
 
 ## Live Deployment
 
-- **API Base URL:** https://split-bro-api.onrender.com
+- **Live Website (Frontend on Vercel):** https://splitbro-vert.vercel.app
+- **API Base URL (Backend on Render):** https://split-bro-api.onrender.com
 - **Health Check:** https://split-bro-api.onrender.com/api/health
 
 The backend (`CE2`) is deployed on Render and connects to MongoDB Atlas. API endpoints can be tested using Postman or Thunder Client.
