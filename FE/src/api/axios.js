@@ -5,6 +5,8 @@ export const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
   (typeof window !== 'undefined' && window.location.port === '3000'
     ? ''
+    : import.meta.env.PROD
+    ? 'https://split-bro-api.onrender.com'
     : 'http://localhost:3000');
 
 const api = axios.create({

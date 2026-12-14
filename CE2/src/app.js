@@ -30,6 +30,9 @@ app.use(cors({
         if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
             return callback(null, true);
         }
+        if (/^https:\/\/split-bro[\w-]*\.(vercel\.app|onrender\.com|netlify\.app)$/.test(origin)) {
+            return callback(null, true);
+        }
         if (config.env === 'development' || config.env === 'test') {
             if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
                 return callback(null, true);
